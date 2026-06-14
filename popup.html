@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flow Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Load Google symbols/Material icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <i class="material-icons logo-icon">cloud_download</i>
+        <h1>Flow Downloader</h1>
+      </div>
+      <div class="badge">v1.0</div>
+    </header>
+
+    <!-- Content -->
+    <main class="main-content">
+      
+      <!-- Directory Selector Card -->
+      <section class="card">
+        <div class="card-header">
+          <i class="material-icons section-icon">folder</i>
+          <h2>Download Folder</h2>
+        </div>
+        <div class="card-body">
+          <div class="directory-status">
+            <span class="status-label">Active Directory:</span>
+            <span id="directory-path" class="status-value empty">Default Downloads</span>
+          </div>
+          
+          <div class="btn-group">
+            <button id="btn-choose-dir" class="btn btn-secondary">
+              <i class="material-icons">folder_open</i> Choose Directory
+            </button>
+            <button id="btn-grant-permission" class="btn btn-warning hidden">
+              <i class="material-icons">vpn_key</i> Authorize Access
+            </button>
+          </div>
+
+          <!-- Fallback path input -->
+          <div class="form-group">
+            <label for="input-subfolder">Fallback Subfolder:</label>
+            <input type="text" id="input-subfolder" placeholder="flow-downloader" value="flow-downloader">
+            <span class="help-text">Subfolder in default Downloads folder (used as fallback).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats & Bulk Actions Card -->
+      <section class="card">
+        <div class="card-header">
+          <i class="material-icons section-icon">analytics</i>
+          <h2>Project Scan</h2>
+        </div>
+        <div class="card-body">
+          <div class="scan-stats">
+            <div class="stat-item">
+              <span class="stat-number" id="stat-liked-count">0</span>
+              <span class="stat-label">Liked Items Visible</span>
+            </div>
+          </div>
+
+          <button id="btn-download-all" class="btn btn-primary btn-block">
+            <i class="material-icons">download_for_offline</i> Download All Liked
+          </button>
+        </div>
+      </section>
+
+      <!-- Progress Card (Hidden by default) -->
+      <section id="progress-card" class="card hidden">
+        <div class="card-header">
+          <i class="material-icons section-icon">downloading</i>
+          <h2>Downloading...</h2>
+        </div>
+        <div class="card-body">
+          <div class="progress-info">
+            <span id="progress-status">Initializing sweep...</span>
+            <span id="progress-count">0 items</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Works silently. Does not block Google Flow workspace.</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

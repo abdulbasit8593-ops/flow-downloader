@@ -1,0 +1,151 @@
+/* Flow Downloader Row Injection Stylesheet - Minimalist Two-Row Layout */
+
+.flow-downloader-row-extension {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  animation: flowFadeIn 0.2s ease-out;
+}
+
+@keyframes flowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flow-row-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-row-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.flow-prefix-control {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px 8px;
+  gap: 4px;
+}
+
+.flow-prefix-input {
+  background: transparent;
+  border: none;
+  color: #8ab4f8;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  width: 22px;
+  text-align: center;
+  outline: none;
+  padding: 0;
+  text-transform: uppercase;
+}
+
+.flow-prefix-input:focus {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.flow-counter-btn {
+  background: transparent;
+  border: none;
+  color: #9aa0a6;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.1s ease;
+  user-select: none;
+}
+
+.flow-counter-btn:hover {
+  color: #ffffff;
+}
+
+.flow-prefix-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8eaed;
+  min-width: 16px;
+  text-align: center;
+}
+
+.flow-downloader-filename-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #e8eaed;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12px;
+  padding: 5px 10px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.flow-downloader-filename-input:focus {
+  border-color: #8ab4f8;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.flow-downloader-row-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(138, 180, 248, 0.08);
+  border: 1px solid rgba(138, 180, 248, 0.25);
+  color: #8ab4f8;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+.flow-downloader-row-btn:hover:not(:disabled) {
+  background: #8ab4f8;
+  color: #171717;
+  border-color: #8ab4f8;
+}
+
+.flow-downloader-row-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.flow-downloader-row-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.flow-downloader-row-btn i.google-symbols {
+  font-family: 'google-symbols', 'Material Icons', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1;
+}
